@@ -24,9 +24,9 @@ Electron.NET Core is a complete modernization of Electron.NET that eliminates th
 ### [Getting Started](GettingStarted/ASP.Net.md)
 - **[ASP.NET Applications](GettingStarted/ASP.Net.md)** - Build Electron apps with ASP.NET Core
 - **[Console Applications](GettingStarted/Console-App.md)** - Use console apps for file system or remote content
-- **[Startup Methods](GettingStarted/Startup-Methods.md)** - Understanding different launch scenarios
-- **[Debugging](GettingStarted/Debugging.md)** - Debug Electron apps effectively in Visual Studio
-- **[Package Building](GettingStarted/Package-Building.md)** - Create distributable packages
+- **[Startup Methods](Using/Startup-Methods.md)** - Understanding different launch scenarios
+- **[Debugging](Using/Debugging.md)** - Debug Electron apps effectively in Visual Studio
+- **[Package Building](Using/Package-Building.md)** - Create distributable packages
 
 ### [Release Information](RelInfo/Package-Description.md)
 - **[Package Description](RelInfo/Package-Description.md)** - Understanding the three NuGet packages

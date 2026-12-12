@@ -171,5 +171,5 @@ The old 'watch' feature is no longer supported. Instead, use the new ASP.NET-fir
 
 **Update Launch Settings:**
 
-Replace old watch configurations with new debugging profiles. See [Debugging](../GettingStarted/Debugging.md) for detailed setup instructions.
+Replace old watch configurations with new debugging profiles. See [Debugging](../Using/Debugging.md) for detailed setup instructions.
 
