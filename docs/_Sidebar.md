@@ -52,4 +52,4 @@
 #  Release Information
 
 - [Package Description](RelInfo/Package-Description.md)
-- [Changelog](RelInfo/Changelog.md)
+- [Changelog](../Changelog.md)
