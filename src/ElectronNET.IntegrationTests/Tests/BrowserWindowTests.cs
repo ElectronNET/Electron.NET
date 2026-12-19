@@ -235,6 +235,32 @@ namespace ElectronNET.IntegrationTests.Tests
         }
 
         [IntegrationFact]
+        public async Task Create_window_with_parent_option_sets_parent_relationship()
+        {
+            this.MainWindow.SetParentWindow(null);
+            var child = await Electron.WindowManager.CreateWindowAsync(new BrowserWindowOptions
+            {
+                Parent = this.MainWindow,
+                Modal = true,
+                Show = false,
+                Width = 300,
+                Height = 200
+            }, "about:blank");
+
+            try
+            {
+                var parent = await child.GetParentWindowAsync();
+                parent.Id.Should().Be(this.MainWindow.Id);
+                var kids = await this.MainWindow.GetChildWindowsAsync();
+                kids.Select(k => k.Id).Should().Contain(child.Id);
+            }
+            finally
+            {
+                child.Destroy();
+            }
+        }
+
+        [IntegrationFact]
         [SupportedOSPlatform(MacOS)]
         public async Task Represented_filename_and_edited_flags()
         {
