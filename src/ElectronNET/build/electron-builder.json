@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/refs/heads/master/packages/app-builder-lib/scheme.json",
-  "compression": "maximum",
+  "compression": "normal",
   "linux": {
     "target": [
       "tar.xz"
@@ -11,8 +11,7 @@
   "win": {
     "target": [
       {
-        "target": "portable",
-        "arch": "x64"
+        "target": "portable"
       }
     ]
   }

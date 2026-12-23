@@ -1,5 +1,5 @@
 {
-  "compression": "maximum",
+  "compression": "normal",
   "linux": {
     "target": [ "AppImage" ],
     "executableArgs": [ "--no-sandbox" ]
@@ -7,8 +7,7 @@
   "win": {
     "target": [
       {
-        "target": "nsis",
-        "arch": "x64"
+        "target": "nsis"
       }
     ]
   },

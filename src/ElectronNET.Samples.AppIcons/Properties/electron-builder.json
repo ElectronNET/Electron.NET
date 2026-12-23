@@ -1,11 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/refs/heads/master/packages/app-builder-lib/scheme.json",
-  "compression": "maximum",
+  "compression": "normal",
   "win": {
     "target": [
       {
-        "target": "portable",
-        "arch": "x64"
+        "target": "portable"
       }
     ],
     "icon": "bin/Assets/icons/app.ico"
