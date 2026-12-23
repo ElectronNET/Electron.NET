@@ -12,6 +12,7 @@
 - Updated `dotnet publish` to no longer install a second Electron into the build output
 - Updated publishing to clear the staged files of a previous publish, so that no leftovers can end up in the package
 - Updated the default `electron-builder.json` to use `normal` compression, as `maximum` takes considerably longer for almost the same size
+- Updated the default Windows target in `electron-builder.json` from `portable` to `nsis`, i.e., an installer is created; `portable` extracts the whole app on every start
 - Updated the default of `CompressionEnabled` to `false`, i.e., no `.gz` / `.br` variants of static web assets are created
 - Updated publish profiles of the template and samples to use one output directory per runtime identifier
 - Updated dependencies

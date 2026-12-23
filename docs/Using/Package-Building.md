@@ -231,7 +231,7 @@ The defaults avoid redundant files, but some choices depend on your app:
 | `<SatelliteResourceLanguages>en</SatelliteResourceLanguages>` | `.csproj` | Only ships the listed languages of referenced .NET libraries. |
 | `<SelfContained>false</SelfContained>` | publish profile | Leaves out the .NET runtime, which then has to be installed on the target machine. |
 | `"compression"` | `electron-builder.json` | `normal` is the default. `maximum` takes several times longer for a barely smaller package, `store` is the fastest and useful for test builds. |
-| `"target"` | `electron-builder.json` | Each target creates another package. On Windows, `portable` extracts the whole app on *every* start; prefer `nsis` if startup time matters. |
+| `"target"` | `electron-builder.json` | Each target creates another package. On Windows, `nsis` (an installer) is the default and recommended. `portable` creates a single executable without installation, but extracts the whole app on *every* start, which makes it slow to launch. |
 
 Don't set `arch` for a target in `electron-builder.json`. Electron.NET passes the architecture of the `RuntimeIdentifier`; a different `arch` in the file creates a second package.
 

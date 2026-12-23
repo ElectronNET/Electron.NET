@@ -19,7 +19,7 @@
   "win": {
     "target": [
       {
-        "target": "portable"
+        "target": "nsis"
       }
     ],
     "icon": "bin/Assets/icon.ico"

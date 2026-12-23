@@ -108,7 +108,7 @@ The `electron.manifest.json` file format is deprecated. All configuration should
     "compression": "normal",
     "win": {
         "icon": "Assets/app.ico",
-        "target": ["nsis", "portable"]
+        "target": ["nsis"]
     },
     "linux": {
         "icon": "Assets/app.png",
