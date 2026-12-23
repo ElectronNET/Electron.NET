@@ -509,11 +509,11 @@ session.OnDownloadDone += info => Console.WriteLine($"{info.Filename}: {info.Sta
 ## Related APIs
 
 - [Electron.WindowManager](WindowManager.md) - Windows containing web contents
-- [Electron.Session](Session.md) - Session management for web contents
 - [Electron.IpcMain](IpcMain.md) - Communication with web contents
 
 ## Additional Resources
 
+- [Electron Session Documentation](https://electronjs.org/docs/api/session) - Official Electron session API
 - [Electron WebContents Documentation](https://electronjs.org/docs/api/web-contents) - Official Electron web contents API
 - [Web Content Management](../Core/What's-New.md) - Understanding web content handling
 - [Security Considerations](../Using/Configuration.md) - Secure web content integration

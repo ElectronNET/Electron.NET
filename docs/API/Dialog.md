@@ -102,7 +102,7 @@ On macOS, this displays a modal dialog that shows a message and certificate info
 // Open multiple files
 var files = await Electron.Dialog.ShowOpenDialogAsync(window, new OpenDialogOptions
 {
-    Properties = new[] { OpenDialogProperty.OpenFile, OpenDialogProperty.MultiSelections }
+    Properties = new[] { OpenDialogProperty.openFile, OpenDialogProperty.multiSelections }
 });
 
 // Save with custom extension
@@ -117,11 +117,10 @@ var path = await Electron.Dialog.ShowSaveDialogAsync(window, new SaveDialogOptio
 
 ```csharp
 // Confirmation dialog
-var result = await Electron.Dialog.ShowMessageBoxAsync(window, new MessageBoxOptions
+var result = await Electron.Dialog.ShowMessageBoxAsync(window, new MessageBoxOptions($"Delete {filename}?")
 {
-    Type = MessageBoxType.Question,
+    Type = MessageBoxType.question,
     Title = "Confirm Delete",
-    Message = $"Delete {filename}?",
     Buttons = new[] { "Cancel", "Delete" },
     DefaultId = 0,
     CancelId = 0
@@ -140,11 +139,10 @@ if (result.Response == 1)
 Electron.Dialog.ShowErrorBox("Save Failed", "Could not save file. Please check permissions and try again.");
 
 // Warning dialog
-await Electron.Dialog.ShowMessageBoxAsync(new MessageBoxOptions
+await Electron.Dialog.ShowMessageBoxAsync(new MessageBoxOptions("This operation may take several minutes.")
 {
-    Type = MessageBoxType.Warning,
+    Type = MessageBoxType.warning,
     Title = "Warning",
-    Message = "This operation may take several minutes.",
     Buttons = new[] { "Continue", "Cancel" }
 });
 ```

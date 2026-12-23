@@ -32,8 +32,8 @@ cd MyElectronWebApp
 
 #### Visual Studio
 
-Right-click the solution and select **Manage Nuget Packages**. 
-Finr and install `ElectronNET.Core` as well as `ElectronNET.Core.AspNet`.
+Right-click the solution and select **Manage NuGet Packages**. 
+Find and install `ElectronNET.Core` as well as `ElectronNET.Core.AspNet`.
 
 #### From the command line
 

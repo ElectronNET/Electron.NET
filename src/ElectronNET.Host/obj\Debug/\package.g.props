@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <PackageJsonName Condition="$(PackageJsonName) == ''">electron.net.host</PackageJsonName>
+    <PackageJsonVersion Condition="$(PackageJsonVersion) == ''">1.0.0</PackageJsonVersion>
+    <PackageJsonDescription Condition="$(PackageJsonDescription) == ''">Electron-Host for Electron.NET.</PackageJsonDescription>
+    <PackageJsonRepositoryUrl Condition="$(PackageJsonRepositoryUrl) == ''">https://github.com/ElectronNET/Electron.NET</PackageJsonRepositoryUrl>
+    <PackageJsonMain Condition="$(PackageJsonMain) == ''">main.js</PackageJsonMain>
+    <PackageJsonType Condition="$(PackageJsonType) == ''">commonjs</PackageJsonType>
+    <PackageJsonScriptsBuild Condition="$(PackageJsonScriptsBuild) == ''">tsc --build</PackageJsonScriptsBuild>
+    <PackageJsonScriptsClean Condition="$(PackageJsonScriptsClean) == ''">tsc --build --clean</PackageJsonScriptsClean>
+    <PackageJsonScriptsStart Condition="$(PackageJsonScriptsStart) == ''">tsc -p .</PackageJsonScriptsStart>
+    <PackageJsonKeywords Condition="$(PackageJsonKeywords) == ''">[]</PackageJsonKeywords>
+    <PackageJsonAuthor Condition="$(PackageJsonAuthor) == ''">Gregor Biswanger, Florian Rappl</PackageJsonAuthor>
+    <PackageJsonLicense Condition="$(PackageJsonLicense) == ''">MIT</PackageJsonLicense>
+    <PackageJsonDependenciesDasherize Condition="$(PackageJsonDependenciesDasherize) == ''">^2.0.0</PackageJsonDependenciesDasherize>
+    <PackageJsonDependenciesElectronHostHook Condition="$(PackageJsonDependenciesElectronHostHook) == ''">file:./ElectronHostHook</PackageJsonDependenciesElectronHostHook>
+    <PackageJsonDependenciesImageSize Condition="$(PackageJsonDependenciesImageSize) == ''">^1.2.1</PackageJsonDependenciesImageSize>
+    <PackageJsonDependenciesElectronUpdater Condition="$(PackageJsonDependenciesElectronUpdater) == ''">^6.8.9</PackageJsonDependenciesElectronUpdater>
+    <PackageJsonDependenciesSocketIo Condition="$(PackageJsonDependenciesSocketIo) == ''">^4.8.1</PackageJsonDependenciesSocketIo>
+    <PackageJsonDevdependenciesTypesNode Condition="$(PackageJsonDevdependenciesTypesNode) == ''">^22.18</PackageJsonDevdependenciesTypesNode>
+    <PackageJsonDevdependenciesElectron Condition="$(PackageJsonDevdependenciesElectron) == ''">^41.10.6</PackageJsonDevdependenciesElectron>
+    <PackageJsonDevdependenciesEslint Condition="$(PackageJsonDevdependenciesEslint) == ''">^9.39.1</PackageJsonDevdependenciesEslint>
+    <PackageJsonDevdependenciesTypescript Condition="$(PackageJsonDevdependenciesTypescript) == ''">^5.9.3</PackageJsonDevdependenciesTypescript>
+  </PropertyGroup>
+</Project>

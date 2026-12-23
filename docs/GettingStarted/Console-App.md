@@ -70,9 +70,11 @@ Here's a complete console application example:
 ```csharp
 using System;
 using System.Threading.Tasks;
+using ElectronNET;
+using ElectronNET.API;
 using ElectronNET.API.Entities;
 
-namespace MyElectronApp
+namespace MyElectronApp;
 
 public class Program
 {
