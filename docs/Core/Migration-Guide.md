@@ -53,8 +53,7 @@ You can also manually edit `electron-builder.json`:
   "win": {
     "target": [
       {
-        "target": "nsis",
-        "arch": "x64"
+        "target": "nsis"
       }
     ]
   },

@@ -28,11 +28,11 @@ Add publish profiles to `Properties/PublishProfiles/`:
     <Platform>Any CPU</Platform>
     <DeleteExistingFiles>true</DeleteExistingFiles>
     <PublishProvider>FileSystem</PublishProvider>
-    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <WebPublishMethod>FileSystem</WebPublishMethod>
     <_TargetId>Folder</_TargetId>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <ProjectGuid>48eff821-2f4d-60cc-aa44-be0f1d6e5f35</ProjectGuid>
     <SelfContained>true</SelfContained>
   </PropertyGroup>
@@ -51,11 +51,11 @@ Add publish profiles to `Properties/PublishProfiles/`:
     <Platform>Any CPU</Platform>
     <DeleteExistingFiles>true</DeleteExistingFiles>
     <PublishProvider>FileSystem</PublishProvider>
-    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <WebPublishMethod>FileSystem</WebPublishMethod>
     <_TargetId>Folder</_TargetId>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <ProjectGuid>48eff821-2f4d-60cc-aa44-be0f1d6e5f35</ProjectGuid>
     <SelfContained>true</SelfContained>
   </PropertyGroup>
@@ -74,11 +74,11 @@ Add publish profiles to `Properties/PublishProfiles/`:
     <Platform>Any CPU</Platform>
     <DeleteExistingFiles>true</DeleteExistingFiles>
     <PublishProvider>FileSystem</PublishProvider>
-    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <WebPublishMethod>FileSystem</WebPublishMethod>
     <_TargetId>Folder</_TargetId>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <ProjectGuid>48eff821-2f4d-60cc-aa44-be0f1d6e5f35</ProjectGuid>
     <SelfContained>true</SelfContained>
   </PropertyGroup>
@@ -97,11 +97,11 @@ Add publish profiles to `Properties/PublishProfiles/`:
     <Platform>Any CPU</Platform>
     <DeleteExistingFiles>true</DeleteExistingFiles>
     <PublishProvider>FileSystem</PublishProvider>
-    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <WebPublishMethod>FileSystem</WebPublishMethod>
     <_TargetId>Folder</_TargetId>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>osx-x64</RuntimeIdentifier>
+    <PublishUrl>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishUrl>
     <ProjectGuid>48eff821-2f4d-60cc-aa44-be0f1d6e5f35</ProjectGuid>
     <SelfContained>true</SelfContained>
   </PropertyGroup>
@@ -118,10 +118,10 @@ Add publish profiles to `Properties/PublishProfiles/`:
   <PropertyGroup>
     <Configuration>Release</Configuration>
     <Platform>Any CPU</Platform>
-    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <PublishProtocol>FileSystem</PublishProtocol>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>false</PublishSingleFile>
     <PublishReadyToRun>false</PublishReadyToRun>
@@ -139,10 +139,10 @@ Add publish profiles to `Properties/PublishProfiles/`:
   <PropertyGroup>
     <Configuration>Release</Configuration>
     <Platform>Any CPU</Platform>
-    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <PublishProtocol>FileSystem</PublishProtocol>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>false</PublishSingleFile>
   </PropertyGroup>
@@ -159,10 +159,10 @@ Add publish profiles to `Properties/PublishProfiles/`:
   <PropertyGroup>
     <Configuration>Release</Configuration>
     <Platform>Any CPU</Platform>
-    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <PublishProtocol>FileSystem</PublishProtocol>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>false</PublishSingleFile>
   </PropertyGroup>
@@ -179,10 +179,10 @@ Add publish profiles to `Properties/PublishProfiles/`:
   <PropertyGroup>
     <Configuration>Release</Configuration>
     <Platform>Any CPU</Platform>
-    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <PublishProtocol>FileSystem</PublishProtocol>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifier>osx-x64</RuntimeIdentifier>
+    <PublishDir>publish\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\</PublishDir>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>false</PublishSingleFile>
   </PropertyGroup>
@@ -214,6 +214,28 @@ The publish process will:
 **After publishing**, the final results will be in 
 
 `publish\Release\netx.0\xxx-xxx\`
+
+The .NET app and the Electron host are staged in the `obj` directory while packaging, so the publish directory only contains the output of electron-builder.
+
+> [!NOTE]
+> `PublishUrl` / `PublishDir` must be placed *after* `RuntimeIdentifier` in the publish profile. Otherwise `$(RuntimeIdentifier)` is still empty and all targets share the same directory.
+
+
+## 📦 Package Size and Build Time
+
+The defaults avoid redundant files, but some choices depend on your app:
+
+| Setting | Where | Effect |
+| --- | --- | --- |
+| `"electronLanguages": [ "en-US" ]` | `electron-builder.json` | Only ships the listed Chromium locales. This also affects texts provided by Chromium, e.g. in form validation messages. |
+| `<SatelliteResourceLanguages>en</SatelliteResourceLanguages>` | `.csproj` | Only ships the listed languages of referenced .NET libraries. |
+| `<SelfContained>false</SelfContained>` | publish profile | Leaves out the .NET runtime, which then has to be installed on the target machine. |
+| `"compression"` | `electron-builder.json` | `normal` is the default. `maximum` takes several times longer for a barely smaller package, `store` is the fastest and useful for test builds. |
+| `"target"` | `electron-builder.json` | Each target creates another package. On Windows, `portable` extracts the whole app on *every* start; prefer `nsis` if startup time matters. |
+
+Don't set `arch` for a target in `electron-builder.json`. Electron.NET passes the architecture of the `RuntimeIdentifier`; a different `arch` in the file creates a second package.
+
+The `*-unpacked` (Windows, Linux) or `mac*` directory next to the packages is the unpacked app, which electron-builder creates the packages from. It does not need to be distributed.
 
 
 ## MacOS

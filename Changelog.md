@@ -1,3 +1,23 @@
+# 1.0.0
+
+## ElectronNET.Core
+
+- Improved documentation (#1144, #1145) @dchaudhari7177
+- Improved publish performance and output size (#979)
+- Fixed previous publish output being packaged again (nested) with each publish, which also made repeated publishes fail on macOS
+- Fixed `dotnet publish -o <dir>` not writing the packages to the given directory
+- Fixed `dotnet build` deleting the publish output of non-web projects
+- Fixed packages being created twice for non-x64 targets due to the `arch` in the default `electron-builder.json`; remove the `"arch": "x64"` entry from existing files to benefit
+- Updated publishing to stage files in the intermediate (`obj`) directory; the publish directory only contains the final output
+- Updated `dotnet publish` to no longer install a second Electron into the build output
+- Updated publishing to clear the staged files of a previous publish, so that no leftovers can end up in the package
+- Updated the default `electron-builder.json` to use `normal` compression, as `maximum` takes considerably longer for almost the same size
+- Updated the default of `CompressionEnabled` to `false`, i.e., no `.gz` / `.br` variants of static web assets are created
+- Updated publish profiles of the template and samples to use one output directory per runtime identifier
+- Updated dependencies
+- Removed `eslint`, `typescript` and `@types/node` from the npm packages installed during build
+- Added `Parent` property to `BrowserWindowOptions` (#1147) @vidde7
+
 # 0.7.0
 
 ## ElectronNET.Core

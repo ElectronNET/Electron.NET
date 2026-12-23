@@ -105,7 +105,7 @@ The `electron.manifest.json` file format is deprecated. All configuration should
 **Example electron-builder.json:**
 ```json
 {
-    "compression": "maximum",
+    "compression": "normal",
     "win": {
         "icon": "Assets/app.ico",
         "target": ["nsis", "portable"]
