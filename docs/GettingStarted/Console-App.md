@@ -54,7 +54,7 @@ Add the Electron.NET configuration to your `.csproj` file:
 </PropertyGroup>
 
 <ItemGroup>
-  <PackageReference Include="ElectronNET.Core" Version="0.7.0" />
+  <PackageReference Include="ElectronNET.Core" Version="1.0.0" />
 </ItemGroup>
 ```
 
@@ -70,9 +70,11 @@ Here's a complete console application example:
 ```csharp
 using System;
 using System.Threading.Tasks;
+using ElectronNET;
+using ElectronNET.API;
 using ElectronNET.API.Entities;
 
-namespace MyElectronApp
+namespace MyElectronApp;
 
 public class Program
 {

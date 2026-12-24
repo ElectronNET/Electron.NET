@@ -250,7 +250,29 @@ module.exports = (socket, app) => {
             electronSocket.emit(createdEventName, window.id);
             return;
         }
-        window = new electron_1.BrowserWindow(options);
+        let browserWindowOptions = options;
+        if (options.parent != null) {
+            let parentWindow = null;
+            if (options.parent instanceof electron_1.BrowserWindow) {
+                parentWindow = options.parent;
+            }
+            else {
+                const parentId = typeof options.parent === "number"
+                    ? options.parent
+                    : options.parent.id;
+                if (typeof parentId === "number") {
+                    parentWindow = electron_1.BrowserWindow.fromId(parentId);
+                }
+            }
+            if (parentWindow && !parentWindow.isDestroyed()) {
+                browserWindowOptions = { ...options, parent: parentWindow };
+            }
+            else {
+                const { parent: _ignoredParent, ...rest } = options;
+                browserWindowOptions = rest;
+            }
+        }
+        window = new electron_1.BrowserWindow(browserWindowOptions);
         if (options.proxy) {
             window.webContents.session.setProxy({ proxyRules: options.proxy });
         }

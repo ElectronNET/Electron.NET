@@ -34,6 +34,15 @@
     <TypeScriptCompile Include="ElectronHostHook\*.ts" />
   </ItemGroup>
 
+  <!-- Keep the output of previous publishes out of the default items. The SDK only excludes PublishDir, but
+       publish profiles write to PublishUrl. Without this, the Web SDK picks up the *.json / *.config files of the
+       last package as content, so each publish nests the previous package inside the new one. The conventional
+       'publish\<Configuration>' folders are excluded, too, to cover the output of other profiles. -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish/Debug/**;publish/Release/**;publish/$(Configuration)/**</DefaultItemExcludes>
+    <DefaultItemExcludes Condition="'$(PublishUrl)' != '' AND !$(PublishUrl.Contains('://')) AND '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(PublishUrl)))' != '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory)))'">$(DefaultItemExcludes);$(PublishUrl)/**</DefaultItemExcludes>
+  </PropertyGroup>
+
   <!-- Static Evaluation -->
   <ItemGroup>
     <ElectronCustomHookTsFiles Include="ElectronHostHook\*.ts" />
@@ -175,9 +184,6 @@
       <PublishDir Condition="'$(ElectronIntermediatePublishDir)' == ''">$(IntermediateOutputPath)PubTmp\</PublishDir>
     </PropertyGroup>
 
-    <RemoveDir Directories="$(PublishDir);$(PublishUrl)" Condition="'$(UsingMicrosoftNETSdkWeb)' != 'true'" />
-    <MakeDir Directories="$(PublishDir);$(PublishUrl)" Condition="'$(UsingMicrosoftNETSdkWeb)' != 'true'" />
-
   </Target>
 
 
@@ -197,10 +203,12 @@
     <ItemGroup>
       <!-- tsconfig.json is a build-time config, not a runtime file. Excluding it also stops
            Microsoft.TypeScript.MSBuild from discovering and compiling the host's tsconfig
-           (types:["node"]) in the consumer project when hook TypeScript compilation is enabled. -->
+           (types:["node"]) in the consumer project when hook TypeScript compilation is enabled.
+           node_modules only exists when the host is consumed from the repository; the dependencies
+           are installed by npm, so copying them would be redundant. -->
       <ElectronSourceFiles
         Include="$(ElectronSourceFilesPath)\**\*.js;$(ElectronSourceFilesPath)\**\*.json;$(ElectronSourceFilesPath)\**\*.html"
-        Exclude="$(ElectronSourceFilesPath)\**\build-helper.js;$(ElectronSourceFilesPath)\**\tsconfig.json" />
+        Exclude="$(ElectronSourceFilesPath)\**\build-helper.js;$(ElectronSourceFilesPath)\**\tsconfig.json;$(ElectronSourceFilesPath)\eslint.config.js;$(ElectronSourceFilesPath)\**\node_modules\**" />
     </ItemGroup>
 
     <ItemGroup>
@@ -435,7 +443,10 @@
   </Target>
 
 
+  <!-- Installs Electron into the build output for running and debugging. 'dotnet publish' skips this, since
+       electron-builder brings its own Electron. As the outputs stay untouched, the next build catches up. -->
   <Target Name="ElectronConfigureApp"
+          Condition="'$(_IsPublishing)' != 'true'"
           Inputs="@(ElectronPackageJsonFiles)"
           Outputs="@(ElectronPackageJsonFiles->'$(OutDir)%(TargetPath)')"
           AfterTargets="CopyFilesToOutputDirectory"
@@ -507,11 +518,41 @@
 
     <Message Importance="High" Text="BeforePublishElectronApp PublishDir: $(PublishDir)" />
 
+    <!-- The files for electron-builder are staged in the intermediate directory, so that only the final
+         packages end up in the publish directory. For non-web projects ElectronSetIntermediatePublishDir did
+         this already; Visual Studio also publishes web projects to an intermediate directory on its own.
+         Without the npm/npx commands the staged files are the result, so they stay in the publish directory. -->
+    <PropertyGroup Condition="'$(UsingMicrosoftNETSdkWeb)' == 'true'">
+      <_ElectronIntermediateFullPath>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(IntermediateOutputPath)))</_ElectronIntermediateFullPath>
+      <_ElectronPublishFullPath>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(PublishDir)))</_ElectronPublishFullPath>
+      <_ElectronStagingDir Condition="'$(ElectronIntermediatePublishDir)' != ''">$(ElectronIntermediatePublishDir)</_ElectronStagingDir>
+      <_ElectronStagingDir Condition="'$(_ElectronStagingDir)' == '' AND '$(ElectronSkipExecCommands)' != 'true' AND !$(_ElectronPublishFullPath.StartsWith($(_ElectronIntermediateFullPath)))">$(IntermediateOutputPath)publish\</_ElectronStagingDir>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(_ElectronStagingDir)' != ''">
+      <_NonIntermediatePublishDir>$(PublishDir)</_NonIntermediatePublishDir>
+      <!-- An explicit 'dotnet publish -o' wins over the PublishUrl of the (default) publish profile -->
+      <PublishUrl Condition="'$(PublishUrl)' == '' OR '$(_CommandLineDefinedOutputPath)' == 'true'">$(PublishDir)</PublishUrl>
+      <PublishDir>$(_ElectronStagingDir)</PublishDir>
+    </PropertyGroup>
+
     <PropertyGroup>
-      <_OriginalPublishDir>$(PublishDir)</_OriginalPublishDir>
+      <!-- e.g. 'dotnet publish -o out' comes without a trailing slash -->
+      <_OriginalPublishDir>$([MSBuild]::EnsureTrailingSlash('$(PublishDir)'))</_OriginalPublishDir>
       <PublishDir>$(_OriginalPublishDir)bin\</PublishDir>
       <DeleteExistingFiles>true</DeleteExistingFiles>
+      <_ElectronHasStagingDir>false</_ElectronHasStagingDir>
+      <_ElectronHasStagingDir Condition="'$(ElectronIntermediatePublishDir)' != ''">true</_ElectronHasStagingDir>
+      <_ElectronHasStagingDir Condition="$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(_OriginalPublishDir)).StartsWith($([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(IntermediateOutputPath)))))">true</_ElectronHasStagingDir>
     </PropertyGroup>
+
+    <!-- Leftovers (e.g. the runtime of a previous self-contained publish) would become part of the package.
+         The npm packages next to them are kept, which saves reinstalling electron-builder each time. -->
+    <RemoveDir Directories="$(_OriginalPublishDir)bin;$(_OriginalPublishDir)app" Condition="'$(_ElectronHasStagingDir)' == 'true'" />
+
+    <RemoveDir Directories="$(PublishUrl)"
+               Condition="'$(UsingMicrosoftNETSdkWeb)' != 'true' AND '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(PublishUrl)))' != '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory)))'" />
+    <MakeDir Directories="$(_OriginalPublishDir);$(PublishUrl)" Condition="'$(UsingMicrosoftNETSdkWeb)' != 'true'" />
 
     <Message Importance="High" Text="BeforePublishElectronApp PublishDir: $(PublishDir)" />
 
@@ -681,6 +722,9 @@ For more information, see: https://github.com/ElectronNET/Electron.NET/wiki/Migr
     </Exec>
 
     <Message Importance="High" Text="Electron setup failed!" Condition="'$(ExecExitCode)' != '' AND '$(ExecExitCode)' != '0'" />
+
+    <!-- Everything is part of the package now, so don't keep a second copy of the application around -->
+    <RemoveDir Directories="$(ElectronPublishDir)bin;$(ElectronPublishDir)app" Condition="'$(ElectronSkipExecCommands)' != 'true' AND '$(_ElectronHasStagingDir)' == 'true'" />
 
   </Target>
 

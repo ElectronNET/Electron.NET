@@ -27,10 +27,8 @@ Create OS desktop notifications with the specified options.
 
 ```csharp
 // Simple notification
-Electron.Notification.Show(new NotificationOptions
+Electron.Notification.Show(new NotificationOptions("My Application", "This is a notification message")
 {
-    Title = "My Application",
-    Body = "This is a notification message",
     Icon = "assets/notification-icon.png"
 });
 ```
@@ -38,25 +36,23 @@ Electron.Notification.Show(new NotificationOptions
 ### Notification with Actions
 
 ```csharp
-// Notification with reply action
-Electron.Notification.Show(new NotificationOptions
+// Notification with action buttons (macOS only)
+Electron.Notification.Show(new NotificationOptions("New Message", "You have a new message from John")
 {
-    Title = "New Message",
-    Body = "You have a new message from John",
     Icon = "assets/message-icon.png",
     Actions = new[]
     {
-        new NotificationAction { Text = "Reply", Type = NotificationActionType.Button },
-        new NotificationAction { Text = "View", Type = NotificationActionType.Button }
+        new NotificationAction { Text = "Reply", Type = "button" },
+        new NotificationAction { Text = "View", Type = "button" }
     },
     OnClick = () => OpenMessageWindow(),
-    OnAction = (action) =>
+    OnAction = (index) =>
     {
-        if (action == "Reply")
+        if (index == 0) // Reply
         {
             ShowReplyDialog();
         }
-        else if (action == "View")
+        else if (index == 1) // View
         {
             OpenMessageWindow();
         }
@@ -67,33 +63,28 @@ Electron.Notification.Show(new NotificationOptions
 ### Rich Notifications
 
 ```csharp
-// Rich notification with all options
-Electron.Notification.Show(new NotificationOptions
+// Subtitle, Sound and Actions are macOS only, Urgency is Linux only
+Electron.Notification.Show(new NotificationOptions("Download Complete", "document.pdf has been downloaded to your Downloads folder.")
 {
-    Title = "Download Complete",
     Subtitle = "Your file has finished downloading",
-    Body = "document.pdf has been downloaded to your Downloads folder.",
     Icon = "assets/download-icon.png",
-    ImageUrl = "file://" + Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets/preview.png"),
-    Sound = NotificationSound.Default,
-    Urgency = NotificationUrgency.Normal,
-    Category = "transfer.complete",
-    Tag = "download-123",
+    Sound = "Ping",
+    Urgency = "normal",
     Actions = new[]
     {
-        new NotificationAction { Text = "Open", Type = NotificationActionType.Button },
-        new NotificationAction { Text = "Show in Folder", Type = NotificationActionType.Button }
+        new NotificationAction { Text = "Open", Type = "button" },
+        new NotificationAction { Text = "Show in Folder", Type = "button" }
     },
     OnShow = () => Console.WriteLine("Notification shown"),
     OnClick = () => OpenDownloadedFile(),
     OnClose = () => Console.WriteLine("Notification closed"),
-    OnAction = (action) =>
+    OnAction = (index) =>
     {
-        if (action == "Open")
+        if (index == 0) // Open
         {
             OpenDownloadedFile();
         }
-        else if (action == "Show in Folder")
+        else if (index == 1) // Show in Folder
         {
             ShowInFolder();
         }
@@ -107,27 +98,22 @@ Electron.Notification.Show(new NotificationOptions
 // Windows toast notification
 if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
 {
-    Electron.Notification.Show(new NotificationOptions
+    Electron.Notification.Show(new NotificationOptions("Background Task", "Your backup is complete")
     {
-        Title = "Background Task",
-        Body = "Your backup is complete",
         Icon = "assets/app-icon.ico",
-        Tag = "backup-complete",
-        RequireInteraction = true
+        OnFailed = (error) => Console.WriteLine($"Notification failed: {error}")
     });
 }
 
 // macOS notification with sound
 else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
 {
-    Electron.Notification.Show(new NotificationOptions
+    Electron.Notification.Show(new NotificationOptions("Alert", "Something needs your attention")
     {
-        Title = "Alert",
-        Body = "Something needs your attention",
-        Sound = NotificationSound.Default,
+        Sound = "Ping",
         Actions = new[]
         {
-            new NotificationAction { Text = "View", Type = NotificationActionType.Button }
+            new NotificationAction { Text = "View", Type = "button" }
         }
     });
 }
@@ -141,10 +127,8 @@ var isSupported = await Electron.Notification.IsSupportedAsync();
 Console.WriteLine($"Notifications supported: {isSupported}");
 
 // Create notification with events
-var notification = new NotificationOptions
+var notification = new NotificationOptions("Task Complete", "Your long-running task has finished")
 {
-    Title = "Task Complete",
-    Body = "Your long-running task has finished",
     OnShow = () => Console.WriteLine("Notification displayed"),
     OnClick = () => OpenTaskResults(),
     OnClose = () => Console.WriteLine("Notification dismissed")
