@@ -167,14 +167,12 @@ Electron.AutoUpdater.OnUpdateDownloaded += (updateInfo) =>
     Console.WriteLine($"Update downloaded: {updateInfo.Version}");
 
     // Show notification to user
-    Electron.Notification.Show(new NotificationOptions
+    Electron.Notification.Show(new NotificationOptions("Update Downloaded", $"Version {updateInfo.Version} is ready to install.")
     {
-        Title = "Update Downloaded",
-        Body = $"Version {updateInfo.Version} is ready to install.",
         Actions = new[]
         {
-            new NotificationAction { Text = "Install Now", Type = NotificationActionType.Button },
-            new NotificationAction { Text = "Later", Type = NotificationActionType.Button }
+            new NotificationAction { Text = "Install Now", Type = "button" },
+            new NotificationAction { Text = "Later", Type = "button" }
         }
     });
 };

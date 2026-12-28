@@ -14,9 +14,6 @@
   "splashscreen": {
     "imageFile": "$(ElectronSplashScreen)"
   },
-  "scripts": {
-    "start": "tsc -p ."
-  },
   "dependencies": {
     "dasherize": "^2.0.0",
     "electron-updater": "^6.6.2",
@@ -25,9 +22,6 @@
     "electron-host-hook": "file:./ElectronHostHook"
   },
   "devDependencies": {
-    "@types/node": "^22.18",
-    "electron": "$(ElectronVersion)",
-    "eslint": "^9.37.0",
-    "typescript": "^5.9.3"
+    "electron": "$(ElectronVersion)"
   }
 }

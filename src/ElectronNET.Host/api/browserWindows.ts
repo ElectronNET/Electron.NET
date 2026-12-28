@@ -286,7 +286,30 @@ export = (socket: Socket, app: Electron.App) => {
       return;
     }
 
-    window = new BrowserWindow(options);
+    let browserWindowOptions = options;
+    if (options.parent != null) {
+      let parentWindow: Electron.BrowserWindow | null = null;
+      if (options.parent instanceof BrowserWindow) {
+        parentWindow = options.parent;
+      } else {
+        const parentId =
+          typeof options.parent === "number"
+            ? options.parent
+            : options.parent.id;
+        if (typeof parentId === "number") {
+          parentWindow = BrowserWindow.fromId(parentId);
+        }
+      }
+
+      if (parentWindow && !parentWindow.isDestroyed()) {
+        browserWindowOptions = { ...options, parent: parentWindow };
+      } else {
+        const { parent: _ignoredParent, ...rest } = options;
+        browserWindowOptions = rest;
+      }
+    }
+
+    window = new BrowserWindow(browserWindowOptions);
 
     if (options.proxy) {
       window.webContents.session.setProxy({ proxyRules: options.proxy });

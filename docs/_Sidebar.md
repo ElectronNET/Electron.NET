@@ -36,6 +36,7 @@
 - [Electron.Dialog](API/Dialog.md)
 - [Electron.Menu](API/Menu.md)
 - [Electron.WindowManager](API/WindowManager.md)
+- [Electron.WebContents](API/WebContents.md)
 - [Electron.Shell](API/Shell.md)
 - [Electron.Screen](API/Screen.md)
 - [Electron.Notification](API/Notification.md)
@@ -52,4 +53,4 @@
 #  Release Information
 
 - [Package Description](RelInfo/Package-Description.md)
-- [Changelog](RelInfo/Changelog.md)
+- [Changelog](../Changelog.md)

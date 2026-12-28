@@ -170,6 +170,12 @@ namespace ElectronNET.API.Entities
         public bool Frame { get; set; } = true;
 
         /// <summary>
+        /// Specify parent window. Default is null.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public BrowserWindow Parent { get; set; }
+
+        /// <summary>
         /// Whether this is a modal window. This only works when the window is a child
         /// window.Default is false.
         /// </summary>

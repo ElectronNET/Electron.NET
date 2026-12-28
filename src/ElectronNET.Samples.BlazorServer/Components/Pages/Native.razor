@@ -1,11 +1,11 @@
 @page "/native"
-@inject NativeService Native
+@inject NativeService NativeService
 
 <PageTitle>Native Capabilities</PageTitle>
 
 <h1>Native Capabilities</h1>
 
-@if (!Native.IsAvailable)
+@if (!NativeService.IsAvailable)
 {
     <p class="notice">Not running in Electron - native capabilities are not available in a browser.</p>
 }
@@ -21,7 +21,7 @@ else if (electronVersion is not null)
         Blazor Server code already runs with full access to the file system.
     </p>
     <p>
-        <button @onclick="OpenFileAsync" disabled="@(!Native.IsAvailable)">Open text file...</button>
+        <button @onclick="OpenFileAsync" disabled="@(!NativeService.IsAvailable)">Open text file...</button>
         @if (file is not null)
         {
             <button @onclick="ShowInFolderAsync">Show in folder</button>
@@ -37,8 +37,8 @@ else if (electronVersion is not null)
 <section>
     <h2>Dialogs and notifications</h2>
     <p>
-        <button @onclick="ConfirmAsync" disabled="@(!Native.IsAvailable)">Show message box</button>
-        <button @onclick="Notify" disabled="@(!Native.IsAvailable)">Show notification</button>
+        <button @onclick="ConfirmAsync" disabled="@(!NativeService.IsAvailable)">Show message box</button>
+        <button @onclick="Notify" disabled="@(!NativeService.IsAvailable)">Show notification</button>
     </p>
     @if (status is not null)
     {
@@ -50,11 +50,11 @@ else if (electronVersion is not null)
     <h2>Clipboard and shell</h2>
     <p>
         <input @bind="clipboardText" aria-label="Clipboard text" />
-        <button @onclick="() => Native.CopyToClipboard(clipboardText)" disabled="@(!Native.IsAvailable)">Copy</button>
-        <button @onclick="PasteAsync" disabled="@(!Native.IsAvailable)">Paste</button>
+        <button @onclick="() => NativeService.CopyToClipboard(clipboardText)" disabled="@(!NativeService.IsAvailable)">Copy</button>
+        <button @onclick="PasteAsync" disabled="@(!NativeService.IsAvailable)">Paste</button>
     </p>
     <p>
-        <button @onclick="@(() => Native.OpenExternalAsync("https://github.com/ElectronNET/Electron.NET"))" disabled="@(!Native.IsAvailable)">
+        <button @onclick="@(() => NativeService.OpenExternalAsync("https://github.com/ElectronNET/Electron.NET"))" disabled="@(!NativeService.IsAvailable)">
             Open GitHub in the default browser
         </button>
     </p>
@@ -68,9 +68,9 @@ else if (electronVersion is not null)
 
     protected override async Task OnInitializedAsync()
     {
-        if (Native.IsAvailable)
+        if (NativeService.IsAvailable)
         {
-            electronVersion = await Native.GetElectronVersionAsync();
+            electronVersion = await NativeService.GetElectronVersionAsync();
         }
     }
 
@@ -78,7 +78,7 @@ else if (electronVersion is not null)
     {
         try
         {
-            file = await Native.PickTextFileAsync() ?? file;
+            file = await NativeService.PickTextFileAsync() ?? file;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -87,17 +87,17 @@ else if (electronVersion is not null)
     }
 
     private Task ShowInFolderAsync() =>
-        file is { } f ? Native.ShowInFolderAsync(f.Path) : Task.CompletedTask;
+        file is { } f ? NativeService.ShowInFolderAsync(f.Path) : Task.CompletedTask;
 
     private async Task ConfirmAsync()
     {
-        var confirmed = await Native.ConfirmAsync("Do you like this sample?", "The answer is handled in a Blazor component.");
+        var confirmed = await NativeService.ConfirmAsync("Do you like this sample?", "The answer is handled in a Blazor component.");
         status = confirmed ? "Thanks! 🎉" : "Let us know what's missing on GitHub.";
     }
 
     private void Notify()
     {
-        Native.ShowNotification("Hello from Blazor", "Click this notification.", onClick: () =>
+        NativeService.ShowNotification("Hello from Blazor", "Click this notification.", onClick: () =>
         {
             // Raised on an Electron.NET thread: re-render via InvokeAsync.
             _ = InvokeAsync(() =>
@@ -112,7 +112,7 @@ else if (electronVersion is not null)
 
     private async Task PasteAsync()
     {
-        clipboardText = await Native.ReadClipboardAsync();
+        clipboardText = await NativeService.ReadClipboardAsync();
     }
 
     private static string Preview(string content) =>

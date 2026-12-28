@@ -1,6 +1,6 @@
 using ElectronNET.API;
-using ElectronNET.Samples.BlazorServer.Components;
 using ElectronNET.Samples.BlazorServer.Desktop;
+using App = ElectronNET.Samples.BlazorServer.Components.App;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -95,7 +95,8 @@ These properties are useful when Electron.NET is embedded into a custom build or
 | Property | Default | Description |
 | --- | --- | --- |
 | `ElectronSkipExecCommands` | `false` | Skips all `npm`/`npx` invocations of the Electron build and publish targets. Use it when the dependencies and the Electron distribution are provided by the pipeline itself (for example from a cache or an offline mirror). |
-| `ElectronIntermediatePublishDir` | `$(IntermediateOutputPath)PubTmp\` | Overrides the intermediate directory the .NET app is published to before it is assembled into the Electron package. |
+| `ElectronIntermediatePublishDir` | `$(IntermediateOutputPath)publish\` (web), `$(IntermediateOutputPath)PubTmp\` (others) | Overrides the intermediate directory the .NET app is published to before it is assembled into the Electron package. Its `bin` and `app` subdirectories are cleared by each publish. |
+| `CompressionEnabled` | `false` | Standard ASP.NET Core property that creates `.gz` / `.br` variants of static web assets. Electron.NET disables it, since the assets are only served locally. Set it to `true` if the same project is also deployed as a regular web app. |
 
 `ElectronPackageId` and `Title` only fall back to the project name when they are not already set, so both can be defined by a `Directory.Build.props` or passed on the command line.
 

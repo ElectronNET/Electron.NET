@@ -613,7 +613,7 @@
 
   <StringProperty Name="ElectronIntermediatePublishDir"
                   DisplayName="Intermediate Publish Directory"
-                  Description="Overrides the intermediate publish directory used while packaging. Default: $(IntermediateOutputPath)PubTmp\"
+                  Description="Overrides the intermediate publish directory used while packaging. Default: $(IntermediateOutputPath)publish\ (web) or $(IntermediateOutputPath)PubTmp\ (others)"
                   Category="General">
   </StringProperty>
 

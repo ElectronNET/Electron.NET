@@ -20,6 +20,8 @@ x86/
 bld/
 [Bb]in/
 [Oo]bj/
+# Literal backslash folders (e.g. "obj\Debug"), created by the JavaScript SDK on Linux/macOS
+[Oo]bj\\*/
 [Ll]og/
 
 # Visual Studio 2015 cache/options directory

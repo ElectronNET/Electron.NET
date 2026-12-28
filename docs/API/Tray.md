@@ -117,7 +117,7 @@ var trayMenuItems = new[]
 {
     new MenuItem { Label = "Show Window", Click = () => ShowMainWindow() },
     new MenuItem { Label = "Settings", Click = () => OpenSettings() },
-    new MenuItem { Type = MenuType.Separator },
+    new MenuItem { Type = MenuType.separator },
     new MenuItem { Label = "Exit", Click = () => Electron.App.Quit() }
 };
 

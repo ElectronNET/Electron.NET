@@ -50,7 +50,7 @@ var menuItems = new[]
         {
             new MenuItem { Label = "New", Click = () => CreateNewDocument() },
             new MenuItem { Label = "Open", Click = () => OpenDocument() },
-            new MenuItem { Type = MenuType.Separator },
+            new MenuItem { Type = MenuType.separator },
             new MenuItem { Label = "Exit", Click = () => Electron.App.Quit() }
         }
     },
@@ -59,12 +59,12 @@ var menuItems = new[]
         Label = "Edit",
         Submenu = new[]
         {
-            new MenuItem { Role = MenuRole.Undo },
-            new MenuItem { Role = MenuRole.Redo },
-            new MenuItem { Type = MenuType.Separator },
-            new MenuItem { Role = MenuRole.Cut },
-            new MenuItem { Role = MenuRole.Copy },
-            new MenuItem { Role = MenuRole.Paste }
+            new MenuItem { Role = MenuRole.undo },
+            new MenuItem { Role = MenuRole.redo },
+            new MenuItem { Type = MenuType.separator },
+            new MenuItem { Role = MenuRole.cut },
+            new MenuItem { Role = MenuRole.copy },
+            new MenuItem { Role = MenuRole.paste }
         }
     },
     new MenuItem
@@ -72,13 +72,13 @@ var menuItems = new[]
         Label = "View",
         Submenu = new[]
         {
-            new MenuItem { Role = MenuRole.Reload },
-            new MenuItem { Role = MenuRole.ForceReload },
-            new MenuItem { Role = MenuRole.ToggleDevTools },
-            new MenuItem { Type = MenuType.Separator },
-            new MenuItem { Role = MenuRole.ResetZoom },
-            new MenuItem { Role = MenuRole.ZoomIn },
-            new MenuItem { Role = MenuRole.ZoomOut }
+            new MenuItem { Role = MenuRole.reload },
+            new MenuItem { Role = MenuRole.forceReload },
+            new MenuItem { Role = MenuRole.toggleDevTools },
+            new MenuItem { Type = MenuType.separator },
+            new MenuItem { Role = MenuRole.resetZoom },
+            new MenuItem { Role = MenuRole.zoomIn },
+            new MenuItem { Role = MenuRole.zoomOut }
         }
     },
     new MenuItem
@@ -86,8 +86,8 @@ var menuItems = new[]
         Label = "Window",
         Submenu = new[]
         {
-            new MenuItem { Role = MenuRole.Minimize },
-            new MenuItem { Role = MenuRole.Close }
+            new MenuItem { Role = MenuRole.minimize },
+            new MenuItem { Role = MenuRole.close }
         }
     }
 };
@@ -104,7 +104,7 @@ var contextMenuItems = new[]
 {
     new MenuItem { Label = "Copy", Click = () => CopySelectedText() },
     new MenuItem { Label = "Paste", Click = () => PasteText() },
-    new MenuItem { Type = MenuType.Separator },
+    new MenuItem { Type = MenuType.separator },
     new MenuItem { Label = "Inspect Element", Click = () => InspectElement() }
 };
 
@@ -179,15 +179,15 @@ if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             Label = "MyApp",
             Submenu = new[]
             {
-                new MenuItem { Role = MenuRole.About },
-                new MenuItem { Type = MenuType.Separator },
-                new MenuItem { Role = MenuRole.Services },
-                new MenuItem { Type = MenuType.Separator },
-                new MenuItem { Role = MenuRole.Hide },
-                new MenuItem { Role = MenuRole.HideOthers },
-                new MenuItem { Role = MenuRole.Unhide },
-                new MenuItem { Type = MenuType.Separator },
-                new MenuItem { Role = MenuRole.Quit }
+                new MenuItem { Role = MenuRole.about },
+                new MenuItem { Type = MenuType.separator },
+                new MenuItem { Role = MenuRole.services },
+                new MenuItem { Type = MenuType.separator },
+                new MenuItem { Role = MenuRole.hide },
+                new MenuItem { Role = MenuRole.hideOthers },
+                new MenuItem { Role = MenuRole.unhide },
+                new MenuItem { Type = MenuType.separator },
+                new MenuItem { Role = MenuRole.quit }
             }
         }
     };

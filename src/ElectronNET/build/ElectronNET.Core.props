@@ -19,6 +19,9 @@
     <ElectronRootDir Condition="'$(ElectronRootDir)' == ''">../..</ElectronRootDir>
     <!-- Set to true to suppress the npm/npx invocations of the Electron build and publish targets. -->
     <ElectronSkipExecCommands Condition="'$(ElectronSkipExecCommands)' == ''">false</ElectronSkipExecCommands>
+    <!-- Static web assets are only served to the local Electron window, so shipping additional
+         .gz / .br variants of each file just increases the build time and the package size. -->
+    <CompressionEnabled Condition="'$(CompressionEnabled)' == ''">false</CompressionEnabled>
   </PropertyGroup>
 
   <PropertyGroup>
