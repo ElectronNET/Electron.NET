@@ -64,6 +64,26 @@ public class ElectronPublishTargetsTests
         });
     }
 
+    [Theory]
+    [InlineData("Microsoft.NET.Sdk.Web")]
+    [InlineData("Microsoft.NET.Sdk")]
+    public async Task Publish_WithOutputOption_ShouldStageApplicationBinaries(string sdk)
+    {
+        await RunInTempProjectAsync(async tempDir =>
+        {
+            await File.WriteAllTextAsync(Path.Combine(tempDir, "Program.cs"), "System.Console.WriteLine();");
+
+            // '-o' makes PublishDir a global property, which must not prevent the targets from redirecting it.
+            // The npm/npx commands are skipped, so the explicit staging directory is left as electron-builder would see it.
+            await RunDotNetAsync(tempDir, "publish TestApp.csproj -c Release -o custom -p:ElectronSkipExecCommands=true -p:ElectronIntermediatePublishDir=obj/staging/");
+
+            File.Exists(Path.Combine(tempDir, "obj/staging/bin/TestApp.dll")).Should().BeTrue("electron-builder packages 'bin/**/*'");
+            File.Exists(Path.Combine(tempDir, "obj/staging/app/main.js")).Should().BeTrue("electron-builder creates the asar from 'app'");
+            Directory.EnumerateFiles(tempDir, "TestApp.dll", SearchOption.AllDirectories)
+                .Should().NotContain(file => file.StartsWith(Path.Combine(tempDir, "custom")), "only the packages belong there");
+        }, sdk);
+    }
+
     [Fact]
     public async Task WebPublish_WithoutExecCommands_ShouldStageInPublishDirectory()
     {
@@ -86,7 +106,7 @@ public class ElectronPublishTargetsTests
         json.Should().NotContain("\"arch\"", "an arch differing from the RuntimeIdentifier creates a second package");
     }
 
-    private static async Task RunInTempProjectAsync(Func<string, Task> test)
+    private static async Task RunInTempProjectAsync(Func<string, Task> test, string sdk = "Microsoft.NET.Sdk.Web")
     {
         var tempDir = Path.Combine(Path.GetTempPath(), $"electron-net-publish-test-{Guid.NewGuid():N}");
         Directory.CreateDirectory(Path.Combine(tempDir, "Properties"));
@@ -96,9 +116,10 @@ public class ElectronPublishTargetsTests
             await File.WriteAllTextAsync(
                 Path.Combine(tempDir, "TestApp.csproj"),
                 $$"""
-                <Project Sdk="Microsoft.NET.Sdk.Web">
+                <Project Sdk="{{sdk}}">
                   <PropertyGroup>
                     <TargetFramework>net10.0</TargetFramework>
+                    <OutputType>Exe</OutputType>
                   </PropertyGroup>
                   <Import Project="{{BuildDir}}/ElectronNET.Core.props" />
                   <Import Project="{{BuildDir}}/ElectronNET.Core.targets" />
@@ -127,9 +148,12 @@ public class ElectronPublishTargetsTests
         await File.WriteAllTextAsync(path, "{}");
     }
 
-    private static async Task<string> RunTargetAsync(string tempDir, string target, string arguments = "")
+    private static Task<string> RunTargetAsync(string tempDir, string target, string arguments = "")
+        => RunDotNetAsync(tempDir, $"msbuild TestApp.csproj --nologo -v:minimal -t:{target} -p:Configuration=Release {arguments}");
+
+    private static async Task<string> RunDotNetAsync(string tempDir, string arguments)
     {
-        var psi = new ProcessStartInfo("dotnet", $"msbuild TestApp.csproj --nologo -v:minimal -t:{target} -p:Configuration=Release {arguments}")
+        var psi = new ProcessStartInfo("dotnet", arguments)
         {
             WorkingDirectory = tempDir,
             RedirectStandardOutput = true,
@@ -143,7 +167,7 @@ public class ElectronPublishTargetsTests
         await process.WaitForExitAsync();
         var output = await stdOut + await stdErr;
 
-        process.ExitCode.Should().Be(0, $"the target must succeed. Full output:\n{output}");
+        process.ExitCode.Should().Be(0, $"the command must succeed. Full output:\n{output}");
 
         return output.Replace('\\', '/');
     }

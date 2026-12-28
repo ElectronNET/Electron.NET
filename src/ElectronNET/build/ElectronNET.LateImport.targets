@@ -521,7 +521,9 @@
     <!-- The files for electron-builder are staged in the intermediate directory, so that only the final
          packages end up in the publish directory. For non-web projects ElectronSetIntermediatePublishDir did
          this already; Visual Studio also publishes web projects to an intermediate directory on its own.
-         Without the npm/npx commands the staged files are the result, so they stay in the publish directory. -->
+         Without the npm/npx commands the staged files are the result, so they stay in the publish directory.
+         Note: 'dotnet publish -o' passes PublishDir as a global property. That only wins over assignments during
+         evaluation; the ones inside of a target (like here) do override it for the remaining targets. -->
     <PropertyGroup Condition="'$(UsingMicrosoftNETSdkWeb)' == 'true'">
       <_ElectronIntermediateFullPath>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(IntermediateOutputPath)))</_ElectronIntermediateFullPath>
       <_ElectronPublishFullPath>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(PublishDir)))</_ElectronPublishFullPath>
